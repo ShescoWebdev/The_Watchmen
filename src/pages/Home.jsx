@@ -6,7 +6,7 @@ const particulars = [
   { label: 'Monthly Contribution', value: '₦2,000 per member' },
   { label: 'Monthly Pool', value: '₦16,000' },
   { label: 'Cycle Duration', value: 'February - December 2026 (11 months)' },
-  { label: 'Inaugural Meeting Date', value: 'To be announced' },
+  { label: 'Inaugural Meeting Date', value: 'Every Last Saturday of the Month' },
   { label: 'Currency', value: 'Nigerian Naira (₦) for all transactions' },
 ]
 
