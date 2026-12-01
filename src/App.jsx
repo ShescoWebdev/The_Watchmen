@@ -1,22 +1,15 @@
 import { Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import "./App.css";
 import { navLinks } from './data/navLinks'
-import Navbar from './component/Navbar'
-import Footer from './component/Footer'
-import './index.css'
-import './App.css'
+import Home from './pages/Home'
+import Executives from './pages/Executives'
 
-// Temporary home, body comes later
-function Home() {
-  return (
-    <section className="text-center">
-      <h1 className="text-3xl font-extrabold text-slate-900 md:text-5xl">
-        GROUP CONSTITUTION - 2026 CYCLE
-      </h1>
-      <h2 className="mt-3 text-xl font-semibold uppercase tracking-widest text-amber-600">
-        Group Particulars
-      </h2>
-    </section>
-  )
+// Pages
+const pages = {
+  '/': Home,
+  '/executives': Executives,
 }
 
 // Temporary page, content comes later
@@ -31,16 +24,21 @@ function PagePlaceholder({ title }) {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
+    // Footer is sticky at the bottom of the viewport
+    <div className="flex min-h-dvh flex-col bg-slate-50 text-slate-800">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-4 py-10">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10">
         <Routes>
-          <Route path="/" element={<Home />} />
-          {navLinks
-            .filter((link) => link.path !== '/')
-            .map(({ path, title }) => (
-              <Route key={path} path={path} element={<PagePlaceholder title={title} />} />
-            ))}
+          {navLinks.map(({ path, title }) => {
+            const Page = pages[path]
+            return (
+              <Route
+                key={path}
+                path={path}
+                element={Page ? <Page /> : <PagePlaceholder title={title} />}
+              />
+            )
+          })}
         </Routes>
       </main>
       <Footer />
