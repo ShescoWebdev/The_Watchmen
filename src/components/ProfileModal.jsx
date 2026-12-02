@@ -52,7 +52,7 @@ export default function ProfileModal({
           <div className="flex items-center gap-4 pr-10">
             <Avatar name={person.name} photo={person.photo} size="header" theme={theme} />
             <div className="min-w-0">
-              <h2 className="text-sm font-extrabold leading-tight text-slate-900 sm:text-xl">
+              <h2 className="text-lg font-extrabold leading-tight text-slate-900 sm:text-xl">
                 {person.name}
               </h2>
               <p className={`mt-1 text-xs font-semibold uppercase tracking-widest ${t.position}`}>
