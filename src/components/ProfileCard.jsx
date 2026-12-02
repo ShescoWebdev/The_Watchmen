@@ -5,7 +5,7 @@ export default function ProfileCard({ person, onOpen, theme = 'amber' }) {
   const t = themes[theme]
 
   return (
-    <article className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+    <article className="flex flex-col items-center rounded-2xl p-6 text-center bg-gray-200">
       {/* Photo opens full profile */}
       <button
         type="button"

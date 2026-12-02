@@ -6,12 +6,14 @@ import { navLinks } from './data/navLinks'
 import Home from './pages/Home'
 import Executives from './pages/Executives'
 import Committee from './pages/Committee'
+import Payments from './pages/Payments'
 
 // Pages
 const pages = {
   '/': Home,
   '/executives': Executives,
   '/committee': Committee,
+  '/payments': Payments,
 }
 
 // Temporary page, content comes later

@@ -1,12 +1,14 @@
 // Group particulars from the constitution
 const particulars = [
   { label: 'Group Name', value: 'The Watchmen 🦅' },
-  { label: 'Year', value: '2026' },
+  { label: 'Year Founded', value: '2023' },
+  { label: 'Founder', value: 'Samson Ichapi', photo: '/chairman.jpg', wide: true },
+  { label: 'Current Year', value: '2026' },
   { label: 'Total Members', value: '8' },
   { label: 'Monthly Contribution', value: '₦2,000 per member' },
   { label: 'Monthly Pool', value: '₦16,000' },
   { label: 'Cycle Duration', value: 'February - December 2026 (11 months)' },
-  { label: 'Meeting Date', value: 'Last Saturday of every month (February - December, 2026)' },
+  { label: 'Meeting Date', value: 'Last Saturday of every month (February - December, 2026)', wide: true },
   { label: 'Currency', value: 'Nigerian Naira (₦) for all transactions' },
 ]
 
@@ -24,15 +26,30 @@ export default function Home() {
       </header>
 
       <dl className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {particulars.map(({ label, value }) => (
+        {particulars.map(({ label, value, photo, wide }) => (
           <div
             key={label}
-            className="rounded-2xl border border-slate-200 border-t-4 border-t-amber-500 bg-white p-6 shadow-sm"
+            className={`rounded border-t border-amber-500 p-6 bg-gray-200${
+              wide ? ' xl:col-span-2' : ''
+            }`}
           >
             <dt className="text-xs font-semibold uppercase tracking-widest text-slate-500">
               {label}
             </dt>
-            <dd className="mt-2 text-xl font-bold text-slate-900">{value}</dd>
+            {photo ? (
+              /* Photo on top, mobile */
+              <dd className="mt-2 flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <span className="min-w-0 text-xl font-bold text-slate-900">{value}</span>
+                <img
+                  src={photo}
+                  alt={value}
+                  loading="lazy"
+                  className="h-20 w-20 shrink-0 rounded-full border-2 border-amber-500 object-cover sm:h-16 sm:w-16 xl:h-20 xl:w-20"
+                />
+              </dd>
+            ) : (
+              <dd className="mt-2 text-xl font-bold text-slate-900">{value}</dd>
+            )}
           </div>
         ))}
       </dl>
