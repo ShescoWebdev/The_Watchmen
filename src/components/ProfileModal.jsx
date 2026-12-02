@@ -55,7 +55,7 @@ export default function ProfileModal({
               <h2 className="text-lg font-extrabold leading-tight text-slate-900 sm:text-xl">
                 {person.name}
               </h2>
-              <p className={`mt-1 text-xs font-semibold uppercase tracking-widest ${t.position}`}>
+              <p className={`mt-2 text-xs font-semibold uppercase tracking-widest ${t.position}`}>
                 {person.position}
               </p>
             </div>
