@@ -1,21 +1,40 @@
 import { useState, useEffect } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { navLinks } from '../data/navLinks'
 
+// Closing goes through history back
+const closeMenu = () => {
+  if (window.history.state?.navMenu) window.history.back()
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+
+  // Open menu, add history entry
+  const openMenu = () => {
+    window.history.pushState({ ...window.history.state, navMenu: true }, '')
+    setOpen(true)
+  }
+
+  // Back button closes the menu
+  useEffect(() => {
+    const onPop = () => setOpen(false)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
 
   // Lock scroll while menu open
   useEffect(() => {
     if (!open) return
 
     const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') closeMenu()
     }
     const desktop = window.matchMedia('(min-width: 1280px)')
     const onResize = (e) => {
-      if (e.matches) setOpen(false)
+      if (e.matches) closeMenu()
     }
 
     document.body.style.overflow = 'hidden'
@@ -28,6 +47,17 @@ export default function Navbar() {
       desktop.removeEventListener('change', onResize)
     }
   }, [open])
+
+  // Handle taps on menu links
+  const handleLinkClick = (e, path) => {
+    if (!open) return
+    if (path === pathname) {
+      e.preventDefault()
+      closeMenu()
+    } else {
+      setOpen(false)
+    }
+  }
 
   // Active and idle link styles
   const linkClass = ({ isActive }) =>
@@ -43,7 +73,7 @@ export default function Navbar() {
       {open && (
         <div
           aria-hidden="true"
-          onClick={() => setOpen(false)}
+          onClick={closeMenu}
           className="fixed inset-0 z-40 bg-slate-900/60 xl:hidden"
         />
       )}
@@ -52,7 +82,8 @@ export default function Navbar() {
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
           <NavLink
             to="/"
-            onClick={() => setOpen(false)}
+            replace={open}
+            onClick={(e) => handleLinkClick(e, '/')}
             className="flex items-center gap-2 text-lg font-bold text-amber-400"
           >
             <span aria-hidden="true">🦅</span>
@@ -73,7 +104,7 @@ export default function Navbar() {
           {/* Hamburger, phones and tablets */}
           <button
             type="button"
-            onClick={() => setOpen(!open)}
+            onClick={() => (open ? closeMenu() : openMenu())}
             aria-label="Toggle menu"
             aria-expanded={open}
             className="rounded-md p-2 text-slate-200 hover:bg-slate-700 xl:hidden cursor-pointer transition-colors"
@@ -90,7 +121,8 @@ export default function Navbar() {
                 <NavLink
                   to={path}
                   end={path === '/'}
-                  onClick={() => setOpen(false)}
+                  replace
+                  onClick={(e) => handleLinkClick(e, path)}
                   className={linkClass}
                 >
                   {label}

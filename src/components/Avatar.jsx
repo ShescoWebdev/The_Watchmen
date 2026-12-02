@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { themes } from '../data/themes'
 
 // Size classes for each variant
 const sizes = {
@@ -7,8 +8,9 @@ const sizes = {
   header: 'h-50 w-50 text-xl sm:h-46 sm:w-46 sm:text-3xl',
 }
 
-export default function Avatar({ name, photo, size = 'md' }) {
+export default function Avatar({ name, photo, size = 'md', theme = 'amber' }) {
   const [failed, setFailed] = useState(false)
+  const t = themes[theme]
 
   // Initials used as photo fallback
   const initials = name
@@ -24,7 +26,7 @@ export default function Avatar({ name, photo, size = 'md' }) {
         src={photo}
         alt={name}
         onError={() => setFailed(true)}
-        className={`${sizes[size]} shrink-0 rounded-full object-cover ring-4 ring-amber-400`}
+        className={`${sizes[size]} shrink-0 rounded-full object-cover ring-4 ${t.ring}`}
       />
     )
   }
@@ -32,7 +34,7 @@ export default function Avatar({ name, photo, size = 'md' }) {
   return (
     <div
       aria-hidden="true"
-      className={`${sizes[size]} flex shrink-0 items-center justify-center rounded-full bg-slate-800 font-bold text-amber-400 ring-4 ring-amber-400`}
+      className={`${sizes[size]} flex shrink-0 items-center justify-center rounded-full bg-slate-800 font-bold ring-4 ${t.ring} ${t.initials}`}
     >
       {initials}
     </div>

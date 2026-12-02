@@ -2,8 +2,17 @@ import { useEffect } from 'react'
 import { X, Check } from 'lucide-react'
 import Avatar from './Avatar'
 import ContactDetails from './ContactDetails'
+import { themes } from '../data/themes'
 
-export default function ExecutiveModal({ exec, onClose }) {
+export default function ProfileModal({
+  person,
+  onClose,
+  theme = 'amber',
+  rolesTitle = 'Roles & Functions',
+  roles = person.roles,
+}) {
+  const t = themes[theme]
+
   // Escape key closes, scroll locked
   useEffect(() => {
     const onKey = (e) => {
@@ -25,7 +34,7 @@ export default function ExecutiveModal({ exec, onClose }) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={`${exec.name} profile`}
+        aria-label={`${person.name} profile`}
         onClick={(e) => e.stopPropagation()}
         className="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
       >
@@ -41,34 +50,34 @@ export default function ExecutiveModal({ exec, onClose }) {
           </button>
 
           <div className="flex items-center gap-4 pr-10">
-            <Avatar name={exec.name} photo={exec.photo} size="header" />
+            <Avatar name={person.name} photo={person.photo} size="header" theme={theme} />
             <div className="min-w-0">
               <h2 className="text-xl font-extrabold leading-tight text-slate-900 sm:text-2xl">
-                {exec.name}
+                {person.name}
               </h2>
-              <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-amber-600">
-                {exec.position}
+              <p className={`mt-1 text-sm font-semibold uppercase tracking-widest ${t.position}`}>
+                {person.position}
               </p>
             </div>
           </div>
 
           <h3 className="mt-4 text-sm font-bold uppercase tracking-widest text-slate-500">
-            Roles &amp; Functions
+            {rolesTitle}
           </h3>
         </div>
 
         {/* Only this list scrolls */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-8">
           <ul className="space-y-3">
-            {exec.roles.map((role) => (
+            {roles.map((role) => (
               <li key={role} className="flex gap-3 text-slate-700">
-                <Check size={18} className="mt-0.5 shrink-0 text-amber-600" />
+                <Check size={18} className={`mt-0.5 shrink-0 ${t.check}`} />
                 <span>{role}</span>
               </li>
             ))}
           </ul>
 
-          <ContactDetails exec={exec} />
+          {person.phones && person.email && <ContactDetails exec={person} />}
         </div>
       </div>
     </div>

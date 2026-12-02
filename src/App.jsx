@@ -5,11 +5,13 @@ import "./App.css";
 import { navLinks } from './data/navLinks'
 import Home from './pages/Home'
 import Executives from './pages/Executives'
+import Committee from './pages/Committee'
 
 // Pages
 const pages = {
   '/': Home,
   '/executives': Executives,
+  '/committee': Committee,
 }
 
 // Temporary page, content comes later

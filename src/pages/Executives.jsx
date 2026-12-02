@@ -1,28 +1,10 @@
-import { useState, useEffect, useCallback } from 'react'
 import { executives } from '../data/executives'
-import ExecutiveCard from '../components/ExecutiveCard'
-import ExecutiveModal from '../components/ExecutiveModal'
+import ProfileCard from '../components/ProfileCard'
+import ProfileModal from '../components/ProfileModal'
+import useProfileModal from '../hooks/useProfileModal'
 
 export default function Executives() {
-  const [selected, setSelected] = useState(null)
-
-  // Open profile, add history entry
-  const openProfile = useCallback((exec) => {
-    window.history.pushState({ ...window.history.state, execModal: true }, '')
-    setSelected(exec)
-  }, [])
-
-  // In-app close goes through back
-  const closeProfile = useCallback(() => {
-    window.history.back()
-  }, [])
-
-  // Back button closes the profile
-  useEffect(() => {
-    const onPop = () => setSelected(null)
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
-  }, [])
+  const { selected, open, close } = useProfileModal()
 
   return (
     <section>
@@ -36,11 +18,11 @@ export default function Executives() {
       {/* Columns adapt to screen width */}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-6">
         {executives.map((exec) => (
-          <ExecutiveCard key={exec.id} exec={exec} onOpen={openProfile} />
+          <ProfileCard key={exec.id} person={exec} onOpen={open} />
         ))}
       </div>
 
-      {selected && <ExecutiveModal exec={selected} onClose={closeProfile} />}
+      {selected && <ProfileModal person={selected} onClose={close} />}
     </section>
   )
 }
