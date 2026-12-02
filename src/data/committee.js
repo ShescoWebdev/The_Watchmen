@@ -10,13 +10,13 @@ export const committeeMembers = [
     id: 'john',
     name: 'John Elsa',
     position: 'Committee Member',
-    photo: '/john.jpg',
+    photo: '/john.jpeg',
   },
   {
     id: 'shedrach',
     name: 'Ignatius Shedrach',
     position: 'Committee Member',
-    photo: '/shedrach.jpg',
+    photo: '/shedrach.jpeg',
   },
   {
     id: 'chidi',
