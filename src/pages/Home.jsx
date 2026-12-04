@@ -7,8 +7,9 @@ const particulars = [
   { label: 'Total Members', value: '8' },
   { label: 'Monthly Contribution', value: '₦2,000 per member' },
   { label: 'Monthly Pool', value: '₦16,000' },
+  { label: 'Yearly Pool', value: '₦176,000' },
   { label: 'Cycle Duration', value: 'February - December 2026 (11 months)' },
-  { label: 'Meeting Date', value: 'Last Saturday of every month (February - December, 2026)', wide: true },
+  { label: 'Meeting Date', value: 'Last Saturday of every month (February - December, 2026)' },
   { label: 'Currency', value: 'Nigerian Naira (₦) for all transactions' },
 ]
 
@@ -30,14 +31,14 @@ export default function Home() {
           <div
             key={label}
             className={`rounded border-t border-amber-500 p-6 bg-gray-200${
-              wide ? ' xl:col-span-2' : ''
+              wide ? ' sm:col-span-2' : ''
             }`}
           >
             <dt className="text-xs font-semibold uppercase tracking-widest text-slate-500">
               {label}
             </dt>
             {photo ? (
-              /* Photo on top, mobile */
+              /* Mobile view */
               <dd className="mt-2 flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <span className="min-w-0 text-xl font-bold text-slate-900">{value}</span>
                 <img

@@ -18,7 +18,7 @@ const figures = [
   { label: 'Total Group Cycle Pool', value: '₦176,000', note: '8 members × ₦22,000', icon: Landmark },
 ]
 
-// Key payment dates, in order
+// Key payment dates
 const keyDates = [
   {
     title: 'First Contribution',
@@ -75,7 +75,7 @@ export default function Payments() {
         ))}
       </dl>
 
-      {/* Key dates, stacked on phones */}
+      {/* Key dates */}
       <h2 className="mb-5 mt-12 text-sm font-bold uppercase tracking-widest text-slate-500">
         Key Dates
       </h2>
