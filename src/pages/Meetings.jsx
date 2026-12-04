@@ -6,7 +6,6 @@ import {
   UserX,
   Coins,
   FileText,
-  HandCoins,
 } from 'lucide-react'
 
 const YEAR = 2026
@@ -61,15 +60,6 @@ const agenda = [
   { title: 'Planning for Next Month' },
   { title: 'Any Other Business' },
   { title: 'Closing & Date for Next Meeting' },
-]
-
-// What collected fines pay for
-const fineFund = [
-  'Group social events/end-of-year party',
-  'Administrative costs (meeting venue, refreshments)',
-  'Charity donation',
-  'Emergency fund for members in crisis',
-  'Distributed equally among members at cycle end',
 ]
 
 // Last Saturday of a month
@@ -233,8 +223,8 @@ export default function Meetings() {
         ))}
       </ol>
 
-      {/* Minutes and fine fund */}
-      <div className="mt-12 grid gap-5 lg:grid-cols-2">
+      {/* Minutes */}
+      <div className="mx-auto mt-12 max-w-4xl">
         <InfoCard title="Minutes" icon={FileText}>
           <dl className="space-y-4">
             <div>
@@ -252,21 +242,6 @@ export default function Meetings() {
               </dd>
             </div>
           </dl>
-        </InfoCard>
-
-        <InfoCard title="Fine Fund Use" icon={HandCoins}>
-          <p className="mb-3 text-slate-600">All fines collected will be used for:</p>
-          <ul className="space-y-3">
-            {fineFund.map((item) => (
-              <li key={item} className="flex gap-3 text-slate-700">
-                <span
-                  aria-hidden="true"
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500"
-                />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
         </InfoCard>
       </div>
     </section>

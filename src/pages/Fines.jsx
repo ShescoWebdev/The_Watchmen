@@ -1,4 +1,4 @@
-import { Wallet, Timer, UserX, TriangleAlert, Gavel } from 'lucide-react'
+import { Wallet, Timer, UserX, TriangleAlert, Gavel, HandCoins } from 'lucide-react'
 
 // The three fines and their rules
 const fines = [
@@ -83,6 +83,15 @@ const stages = [
   },
 ]
 
+// What collected fines pay for
+const fineFund = [
+  'Group social events/end-of-year party',
+  'Administrative costs (meeting venue, refreshments)',
+  'Charity donation',
+  'Emergency fund for members in crisis',
+  'Distributed equally among members at cycle end',
+]
+
 export default function Fines() {
   return (
     <section>
@@ -156,6 +165,28 @@ export default function Fines() {
           </li>
         ))}
       </ul>
+
+      {/* Fine fund use */}
+      <section className="mt-12 rounded-2xl border border-slate-200 border-t-4 border-t-rose-500 bg-white p-6 shadow-sm sm:p-8">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-900 text-rose-400">
+            <HandCoins size={20} />
+          </span>
+          <h2 className="text-lg font-bold text-slate-900">Fine Fund Use</h2>
+        </div>
+        <p className="mb-4 mt-5 text-slate-600">All fines collected will be used for:</p>
+        <ul className="grid gap-x-8 gap-y-3 md:grid-cols-2">
+          {fineFund.map((item) => (
+            <li key={item} className="flex gap-3 text-slate-700">
+              <span
+                aria-hidden="true"
+                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   )
 }
