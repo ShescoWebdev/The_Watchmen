@@ -238,13 +238,13 @@ export default function Meetings() {
         <InfoCard title="Minutes" icon={FileText}>
           <dl className="space-y-4">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+              <dt className="text-xs font-semibold uppercase tracking-widest text-indigo-500">
                 Taken by
               </dt>
               <dd className="mt-1 text-slate-700">The Secretary</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+              <dt className="text-xs font-semibold uppercase tracking-widest text-indigo-500">
                 Approved by
               </dt>
               <dd className="mt-1 text-slate-700">
