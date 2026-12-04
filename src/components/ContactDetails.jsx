@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Phone, Mail, Copy, Check, Landmark } from 'lucide-react'
 
-// Format 11 digits for display
+// To format 11 digits for display
 const formatPhone = (n) => `${n.slice(0, 4)} ${n.slice(4, 7)} ${n.slice(7)}`
 
 // Local number to dialable format

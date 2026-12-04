@@ -39,7 +39,7 @@ export default function ProfileModal({
         className="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
       >
         {/* Pinned header, never scrolls */}
-        <div className="relative shrink-0 border-b border-slate-200 bg-green-100 px-5 pb-3 pt-5 shadow-sm sm:px-8 sm:pt-6">
+        <div className={`relative shrink-0 border-b border-slate-200 ${t.headerBg} px-5 pb-3 pt-5 shadow-sm sm:px-8 sm:pt-6`}>
           <button
             type="button"
             onClick={onClose}

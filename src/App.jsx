@@ -7,6 +7,9 @@ import Home from './pages/Home'
 import Executives from './pages/Executives'
 import Committee from './pages/Committee'
 import Payments from './pages/Payments'
+import Fines from './pages/Fines'
+import Loans from './pages/Loans'
+import Meetings from './pages/Meetings'
 
 // Pages
 const pages = {
@@ -14,6 +17,9 @@ const pages = {
   '/executives': Executives,
   '/committee': Committee,
   '/payments': Payments,
+  '/fines': Fines,
+  '/loans': Loans,
+  '/meetings': Meetings,
 }
 
 // Temporary page, content comes later

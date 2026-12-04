@@ -10,12 +10,12 @@ export default function Executives() {
     <section>
       <header className="mb-10 text-center">
         <h1 className="text-3xl font-extrabold text-slate-900 md:text-4xl">
-          Executive Committee
+          Executive Members
         </h1>
         <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-amber-500" />
       </header>
 
-      {/* Columns adapt to screen width */}
+      {/* To make columns adapt to screen width */}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-6">
         {executives.map((exec) => (
           <ProfileCard key={exec.id} person={exec} onOpen={open} />

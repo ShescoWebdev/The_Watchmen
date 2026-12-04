@@ -90,7 +90,7 @@ export default function Navbar() {
             The Watchmen
           </NavLink>
 
-          {/* Horizontal links, laptops only */}
+          {/* Desktop links */}
           <ul className="hidden items-center gap-1 xl:flex">
             {navLinks.map(({ path, label }) => (
               <li key={path}>
@@ -101,7 +101,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {/* Hamburger, phones and tablets */}
+          {/* Mobile hamburger */}
           <button
             type="button"
             onClick={() => (open ? closeMenu() : openMenu())}
